@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Burnout Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 20px;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        canvas {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 15px;
+            width: 150px;
+        }
+
+        .high { color: #ef4444; }
+        .low { color: #22c55e; }
+    </style>
+</head>
+
+<body>
+
+<h2>🔥 Burnout Dashboard</h2>
+
+<div class="container">
+    <div class="card">
+
+        <canvas id="barChart"></canvas>
+
+        <div class="stats">
+            <div class="box high">
+                <h3>High</h3>
+                <p>{{ counts.get('High Burnout', 0) }}</p>
+            </div>
+
+            <div class="box low">
+                <h3>Low</h3>
+                <p>{{ counts.get('Low Burnout', 0) }}</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const labels = {{ counts.keys() | list | tojson | safe }};
+const values = {{ counts.values() | list | tojson | safe }};
+
+new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Burnout Distribution',
+            data: values,
+            backgroundColor: ['#ef4444', '#22c55e'],
+            borderRadius: 10,
+            barThickness: 60
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: {
+            padding: 20
+        },
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            x: {
+                ticks: {
+                    color: "#fff",
+                    font: { size: 14 }
+                },
+                grid: { display: false }
+            },
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    color: "#fff",
+                    stepSize: 1
+                },
+                grid: {
+                    color: "rgba(255,255,255,0.1)"
+                }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

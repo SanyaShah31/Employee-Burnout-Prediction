@@ -1,0 +1,23 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environments
+venv/
+venv310/
+.venv/
+env/
+ENV/
+
+# User Uploads
+uploads/*
+!uploads/.gitkeep
+
+# Local Data / Datasets
+data/
+
+# OS generated files
+.DS_Store
+Thumbs.db

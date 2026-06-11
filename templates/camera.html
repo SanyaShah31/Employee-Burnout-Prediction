@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Camera</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+
+    /* SAME GRADIENT */
+    background: linear-gradient(135deg, #5f7cff, #7b4d9e);
+    color: white;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.user {
+    font-size: 14px;
+}
+
+/* MAIN CARD */
+.container {
+    width: 700px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+/* CAMERA VIEW */
+img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+/* PRIMARY (pink like dashboard) */
+.btn-primary {
+    background: linear-gradient(90deg, #ff7a9c, #ff5f7e);
+    color: white;
+}
+
+/* SECONDARY */
+.btn-secondary {
+    background: rgba(255,255,255,0.2);
+    color: white;
+}
+
+/* HOVER */
+.btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+    <h1>🔥 Employee Burnout Detection</h1>
+    <div class="user">
+        👤 {{ user }} |
+        <a href="/logout" style="color:white; text-decoration:none;">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <img src="{{ url_for('video') }}">
+
+    <div>
+        <a href="/dashboard" class="btn btn-secondary">📊 Dashboard</a>
+        <a href="/" class="btn btn-secondary">🔁 Restart</a>
+        <a href="/report" class="btn btn-primary">📄 Download Report</a>
+    </div>
+
+</div>
+
+</body>
+</html>

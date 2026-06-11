@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Burnout Detector</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://kit.fontawesome.com/6c5c7e9c3f.js" crossorigin="anonymous"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main {
+            width: 1000px;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .user {
+            font-size: 14px;
+        }
+
+        .user a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+
+        .user a:hover {
+            text-decoration: underline;
+        }
+
+        /* CARD */
+        .card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(18px);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .full {
+            grid-column: span 2;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            background: rgba(255,255,255,0.9);
+        }
+
+        input[type="file"] {
+            padding: 10px;
+        }
+
+        /* BUTTON */
+        button {
+            grid-column: span 2;
+            padding: 15px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, #ff7eb3, #ff758c);
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.04);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        /* LABELS */
+        .label {
+            font-size: 13px;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🔥 Employee Burnout Detector</h1>
+
+        <div class="user">
+            {% if user %}
+                👤 {{ user }} |
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- FORM -->
+    <form action="/" method="POST" enctype="multipart/form-data" class="card">
+
+        <div class="grid">
+
+            <!-- Upload -->
+            <div class="full">
+                <div class="label">Upload Employee Images (6–10)</div>
+                <input type="file" name="images" multiple required>
+            </div>
+
+            <!-- Inputs -->
+            <input name="name" placeholder="👤 Employee Name" required>
+            <input name="age" placeholder="🎂 Age" required>
+
+            <input name="working_hours" placeholder="⏱ Working Hours" required>
+            <input name="break_time" placeholder="☕ Break Time" required>
+
+            <input name="overtime" placeholder="📈 Overtime Hours" required>
+            <input name="stress" placeholder="😰 Stress (1-10)" required>
+
+            <input name="task" placeholder="📊 Task Completion %" required>
+
+            <!-- Button -->
+            <button>🚀 Start AI Detection</button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | Employee Burnout Detector</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        /* SAME GRADIENT AS YOUR DASHBOARD */
+        background: linear-gradient(135deg, #5f7cff, #7b4d9e);
+    }
+
+    .login-container {
+        width: 360px;
+        padding: 35px;
+        border-radius: 20px;
+
+        /* Glass effect like your UI */
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+
+        box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        color: white;
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 8px;
+        font-size: 26px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+        opacity: 0.8;
+        margin-bottom: 25px;
+    }
+
+    .input-box {
+        margin-bottom: 15px;
+    }
+
+    .input-box input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        font-size: 14px;
+
+        /* same light input style */
+        background: rgba(255,255,255,0.85);
+    }
+
+    .input-box input:focus {
+        background: white;
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 13px;
+        border: none;
+        border-radius: 12px;
+
+        /* SAME PINK BUTTON */
+        background: linear-gradient(90deg, #ff7a9c, #ff5f7e);
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .login-btn:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+
+    .footer {
+        margin-top: 15px;
+        font-size: 12px;
+        opacity: 0.7;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="login-container">
+    <h2>🔥 Welcome Back</h2>
+    <div class="subtitle">Employee Burnout Detector</div>
+
+    <form method="POST">
+        <div class="input-box">
+            <input name="username" placeholder="Username" required>
+        </div>
+
+        <div class="input-box">
+            <input name="password" type="password" placeholder="Password" required>
+        </div>
+
+        <button class="login-btn" type="submit">
+            🚀 Login
+        </button>
+    </form>
+
+    <div class="footer">
+        AI-powered stress analysis system
+    </div>
+</div>
+
+</body>
+</html>
