@@ -1,0 +1,11 @@
+Flask
+pandas
+reportlab
+scipy
+deepface
+opencv-python
+scikit-learn
+numpy
+torch
+torchvision
+face_recognition
